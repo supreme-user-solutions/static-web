@@ -1,41 +1,44 @@
 # static-web
 
-Public landing page for the **AI Knowledge Chat** product, hosted free on **GitHub Pages** at the root domain. That is this repo's entire job.
+Public landing page for **AI Knowledge Chat**, hosted free on GitHub Pages at the root domain.
 
-**⚠️ This repository is PUBLIC. Everything in it is visible to the whole internet, forever (including git history).**
+**This repository is public. Everything committed, including history, is world-readable.**
 
-## What lives here — and what never does
+## Scope
 
-| ✅ In this repo | ❌ Never in this repo |
+| In this repo | Never in this repo |
 |---|---|
-| `index.html` — the landing page (single file, inline CSS) | Secrets of any kind: passwords, API keys, tokens, `.env` |
-| `CNAME` — the custom domain for GitHub Pages | The 37 knowledge-base documents (they ARE the paid product) |
-| `AGENTS.md`, `CLAUDE.md`, this README | Any login/paywall/chat code — the paid app lives on Framer + Memberstack |
-| Optional: `assets/` for an image or favicon | Analytics trackers, forms, JavaScript frameworks, build tools |
+| `index.html` static landing | Secrets, tokens, keys, personal/customer data |
+| `CNAME` for GitHub Pages | Knowledge-base documents |
+| README/AGENTS/CLAUDE | Login, webhook, database, paywall, or Chatbase embed code |
+| Ticket-required small assets | Frameworks, build tools, trackers, forms |
 
-## Architecture (why this repo is so small)
+## Architecture
 
 ```
-yourdomain.com  (THIS REPO, GitHub Pages, free)
-   └── index.html — marketing page + "Get access" button
-                          │
-                          ▼
-app.yourdomain.com  (Framer + Memberstack + Stripe, paid)
-   └── login, subscription, /chat with the Chatbase bot
+yourdomain.com
+  GitHub Pages landing
+       │ Get access
+       ▼
+app.yourdomain.com
+  Framer UI
+  Supabase Auth + entitlements
+  Creem subscription
+  Chatbase paid chat
 ```
 
-GitHub Pages is static hosting: no server, no login, no paywall possible here — by design. Do not attempt to add product functionality to this repo.
+GitHub Pages remains static. Secure login, Creem webhook verification, Supabase entitlement enforcement, and chat stay in the app stack.
 
-## Constraints for `index.html`
+## Landing constraints
 
-- Single file, inline CSS, system fonts, zero external dependencies, no JavaScript unless a Linear ticket explicitly requires it.
-- Mobile-friendly; target < 1s load.
-- Must contain: headline, 3 benefit bullets, price, FAQ, "Get access" button → `https://app.<domain>`, disclaimer ("Answers are AI-generated from our knowledge base."), footer links to the ToS/Privacy pages on the app site.
+- One `index.html`, inline CSS, system fonts, no external dependencies.
+- No JavaScript unless a Linear ticket explicitly requires it.
+- Mobile friendly and fast.
+- CTA points to `https://app.<domain>`.
+- Include AI disclaimer and app-hosted ToS/Privacy links.
 
-## Deployment
+## Deployment and work
 
-Push to `main` → GitHub Pages redeploys automatically (Settings → Pages: branch `main`, folder `/ (root)`). Custom domain + DNS are governed by Linear tickets **TRA-28/TRA-29** — do not change domain settings outside those tickets.
+Push to `main` redeploys Pages. Domain/DNS changes are governed only by TRA-28/TRA-29.
 
-## Work management
-
-All work is tracked in Linear (team **TRA**, project **"AI Knowledge Chat — Launch"**, epic **E6**). Agents: read [`AGENTS.md`](./AGENTS.md) before touching anything.
+All work comes from Linear team TRA, project **AI Knowledge Chat — Launch**. Read [AGENTS.md](./AGENTS.md) first.
