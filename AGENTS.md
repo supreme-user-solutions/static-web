@@ -5,7 +5,7 @@ This public repository contains only the GitHub Pages marketing landing for **AI
 ## 0. Absolutes
 
 1. This repo is public forever. Never commit secrets, credentials, tokens, Supabase configuration not explicitly intended for public clients, Creem identifiers/secrets, knowledge-base documents, or customer/internal data.
-2. This repo is static-only. Authentication, entitlement enforcement, Creem checkout/webhooks, and Chatbase live at `app.<domain>` using Framer + Supabase + Creem.
+2. This repo is static-only. Authentication, entitlement enforcement, Creem checkout/webhooks, and the chat itself live in the app at `app.<domain>` (static chat frontend + serverless answer API + Supabase + Creem).
 3. Stripe and Memberstack are not part of the approved architecture (TRA-32).
 
 ## 1. Work source
